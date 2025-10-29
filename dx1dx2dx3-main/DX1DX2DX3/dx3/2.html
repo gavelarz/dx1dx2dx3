@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa Segundo Lugar</title>
+</head>
+<body>
+    <h1>Segundo Lugar</h1>
+
+    <p>Insira os pontos:</p>
+    <form>
+        <div>
+            <label for="pts1" class="form-label">Pontos do 1º colocado:</label>
+            <input type="text" class="form-control" id="pts1">
+        </div>
+        <div>
+            <label for="pts2" class="form-label">Pontos do 2º colocado:</label>
+            <input type="text" class="form-control" id="pts2">
+        </div>
+        <div>
+            <label for="pts3" class="form-label">Pontos do 3º colocado:</label>
+            <input type="text" class="form-control" id="pts3">
+        </div>
+        <p>
+            <button id="btSubmit" type="submit">Veredito</button>
+        </p>
+    </form>
+
+    <p>O segundo lugar fez:</p>
+    <p id="resp"></p>
+</body>
+
+<script>
+    const btSubmit = document.getElementById("btSubmit");
+    const pts1 = document.getElementById("pts1");
+    const pts2 = document.getElementById("pts2");
+    const pts3 = document.getElementById("pts3");
+    const resp = document.getElementById("resp");
+
+    btSubmit.addEventListener('click', function(calc) {
+        calc.preventDefault();
+
+        const p1 = parseInt(pts1.value);
+        const p2 = parseInt(pts2.value);
+        const p3 = parseInt(pts3.value);
+
+        if ((p1 > p2 && p1 > p3) && (p2 > p3)) {
+            resp.innerHTML = `O segundo lugar fez: ${p2} pontos`;
+        } else if ((p2 > p1 && p2 > p3) && (p1 > p3)) {
+            resp.innerHTML = `O segundo lugar fez: ${p1} pontos`;
+        } else if ((p3 > p1 && p3 > p2) && (p1 > p2)) {
+            resp.innerHTML = `O segundo lugar fez: ${p1} pontos`;
+        } else if ((p3 > p1 && p3 > p2) && (p2 > p1)) {
+            resp.innerHTML = `O segundo lugar fez: ${p2} pontos`;
+        } else {
+            resp.innerHTML = "Inválido";
+        }
+    });
+</script>
+</html>

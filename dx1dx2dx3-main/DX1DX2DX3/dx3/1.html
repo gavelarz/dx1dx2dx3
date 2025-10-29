@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício Tira-Teima</title>
+</head>
+<body>
+    <h1>Tira-Teima</h1>
+    <h2>Quadra Rafael Nadal</h2>
+
+    <p>Insira os valores das coordenadas de onde a bola atingiu a quadra, escreva dois valores numéricos separados por um espaço.</p>
+    <form>
+        <div>
+            <label for="coord" class="form-label">Coordenadas:</label>
+            <input type="text" class="form-control" id="coord">
+        </div>
+        <p>
+            <button id="btSubmit" type="submit">Veredito</button>
+        </p>
+    </form>
+
+    <p>A bola caiu para:</p>
+    <p id="resp"></p>
+
+    <script>
+        const btSubmit = document.getElementById("btSubmit");
+        const text = document.getElementById("coord");
+        const resp = document.getElementById("resp");
+
+        btSubmit.addEventListener('click', function(vero) {
+            vero.preventDefault();
+
+            const input = text.value.trim();
+            const myArray = input.split(" ");
+
+            const x = parseFloat(myArray[0]);
+            const y = parseFloat(myArray[1]);
+
+            if (x > 432 || y > 468) {
+                resp.innerHTML = "Fora";
+            } else if (x > 0 && x <= 432 && y > 0 && y <= 468) {
+                resp.innerHTML = "Dentro";
+            } else {
+                resp.innerHTML = "Inválido";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero ou Um</title>
+</head>
+<body>
+    <h1>Zero ou Um</h1>
+
+    <p>Insira os valores:</p>
+    <form>
+        <div>
+            <label for="A" class="form-label">Alice: </label>
+            <input type="number" class="form-control" id="A">
+        </div>
+        <div>
+            <label for="B" class="form-label">Beto:</label>
+            <input type="number" class="form-control" id="B">
+        </div>
+        <div>
+            <label for="C" class="form-label">Clara:</label>
+            <input type="number" class="form-control" id="C">
+        </div>
+        <p>
+            <button id="btSubmit" type="submit">Veredito</button>
+        </p>
+    </form>
+
+    <p>O vencedor foi:</p>
+    <p id="resp"></p>
+</body>
+<script>
+    const btSubmit = document.getElementById("btSubmit");
+    const A = document.getElementById("A");
+    const B = document.getElementById("B");
+    const C = document.getElementById("C");
+    const resp = document.getElementById("resp");
+
+    btSubmit.addEventListener('click', function(zeroouum) {
+        zeroouum.preventDefault();
+
+        let a = parseInt(A.value);
+        let b = parseInt(B.value);
+        let c = parseInt(C.value);
+
+        if ((a === 0 || a === 1) && (b === 0 || b === 1) && (c === 0 || c === 1)) {
+            if (a !== b && a !== c) {
+                resp.innerHTML = "Alice foi a vencedora";
+            } else if (b !== a && b !== c) {
+                resp.innerHTML = "Beto foi o vencedor";
+            } else if (c !== a && c !== b) {
+                resp.innerHTML = "Clara foi a vencedora";
+            } else {
+                resp.innerHTML = "Houve um empate";
+            }
+        } else {
+            resp.innerHTML = "Há um valor inválido";
+        }
+    });
+</script>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DX1</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <div class="container-fluid">
+        <form id="form">
+            <div class="mb-3">
+                <label for="palavra1" class="form-label">Palavra do Aldo</label>
+                <input type="text" class="form-control" id="palavra1">
+            </div>
+            <div class="mb-3">
+                <label for="palavra2" class="form-label">Palavra da Jucimara</label>
+                <input type="text" class="form-control" id="palavra2">
+            </div>
+            <button type="submit" class="btn btn-primary">Comparar</button>
+        </form>
+
+        <h3 class="out"></h3>
+    </div>
+
+
+    <script>
+        function respostaAoDom(event) {
+            // Previne o comportamento padrão do formulário (recarregar a página)
+            event.preventDefault();
+
+            // 1. Obter os elementos de input
+            const aldo = document.getElementById("palavra1");
+            const jucimara = document.getElementById("palavra2");
+
+            // 2. Obter o valor (a string) e seu comprimento
+            const palavra1 = aldo.value;
+            const palavra2 = jucimara.value;
+
+            // Variáveis que armazenam o comprimento
+            let comprimento1 = palavra1.length;
+            let comprimento2 = palavra2.length;
+            
+            // Variável para armazenar o resultado final
+            let maior;
+
+            // 3. Lógica de comparação e determinação do resultado
+            if (comprimento1 > comprimento2) {
+                maior = "a maior palavra é a do Aldo";
+            } else if (comprimento1 < comprimento2) {
+                maior = "a maior palavra é a da Jucimara";
+            } else if (comprimento1 === comprimento2) { // CORRIGIDO: Usando '===' para comparação de igualdade
+                maior = "as palavras tem o mesmo tamanho";
+            }
+
+            // 4. Exibir o resultado no DOM
+            const out = document.querySelector(".out"); // Seleciona o elemento h3
+            out.textContent = `O resultado da comparação é: ${maior}`; // Atualiza o conteúdo de texto
+        }
+
+        // 5. Configuração do Listener
+        const form = document.getElementById("form");
+        // O elemento de saída 'out' não precisa ser acessado globalmente, mas podemos deixá-lo aqui se fosse usado fora da função
+        form.addEventListener("submit", respostaAoDom);
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6U6S5I6QzD5Q2PzI5RzF4M9M2Q9T2X5V7L7Z9Q3Y8H5P6N4G5J8T7K4L6X3Y2Z8" crossorigin="anonymous"></script>
+</body>
+
+</html>
